@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professeur Nova - Les Vecteurs avec Tess</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: #f5576c;
+            transform: translateX(-5px);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* HOME PAGE STYLES */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 2.5em;
+            color: #2d3436;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #636e72;
+        }
+
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .session-card {
+            background: white;
+            border: 3px solid #dfe6e9;
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .session-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .session-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .session-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .session-card h3 {
+            color: #2d3436;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .session-card p {
+            color: #636e72;
+            font-size: 1em;
+        }
+
+        .session-duration {
+            display: inline-block;
+            background: #ffeaa7;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            color: #2d3436;
+        }
+
+        /* LESSON STYLES */
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #f5576c;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+
+        .example {
+            background: #d1ecf1;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #17a2b8;
+            margin: 20px 0;
+        }
+
+        .formula {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .question-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .question-box h3 {
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #dfe6e9;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .option-btn:hover:not(.correct):not(.wrong) {
+            transform: translateX(10px);
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .option-btn.correct {
+            background: #55efc4;
+            border-color: #00b894;
+            animation: success 0.5s;
+        }
+
+        .option-btn.wrong {
+            background: #ff7675;
+            border-color: #d63031;
+            animation: shake 0.5s;
+        }
+
+        @keyframes success {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+
+        .feedback.hint {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .nav-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.secondary {
+            background: #dfe6e9;
+            color: #2d3436;
+        }
+
+        .nav-btn.secondary:hover {
+            background: #b2bec3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #dfe6e9;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .visual-box {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .vector-visual {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 40px solid #667eea;
+            margin: 20px;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .content { padding: 20px; }
+            .section { padding: 20px; }
+            .sessions-grid { grid-template-columns: 1fr; }
+            .navigation-buttons { flex-direction: column; }
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <button class="back-btn hidden" onclick="goHome()">← Accueil</button>
+            <h1>🚀 PROFESSEUR NOVA</h1>
+            <p id="header-subtitle">Chapitre 7 : Les Vecteurs</p>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="content" id="app-content">
+            <!-- HOME PAGE -->
+            <div id="home-page">
+                <div class="hero">
+                    <h2>👋 Salut Tess !</h2>
+                    <p>Prête à hacker le Chapitre 7 sur les vecteurs ?</p>
+                    <p style="margin-top: 10px; font-size: 1em; color: #636e72;">
+                        5 sessions ultra interactives pour maîtriser les vecteurs comme une boss 🎯
+                    </p>
+                </div>
+
+                <div class="sessions-grid">
+                    <div class="session-card" onclick="loadSession(1)">
+                        <div class="session-number">1</div>
+                        <h3>🎯 C'est quoi un vecteur ?</h3>
+                        <p>Les bases : direction, longueur, notation. On démarre avec des exemples fun (GPS, Snap Maps...)</p>
+                        <span class="session-duration">⏱️ 10-12 min</span>
+                    </div>
+
+                    <div class="session-card" onclick="loadSession(2)">
+                        <div class="session-number">2</div>
+                        <h3>🔗 Vecteurs colinéaires</h3>
+                        <p>Quand deux vecteurs pointent dans la même direction (ou l'opposé). Avec la notion de coefficient.</p>
+                        <span class="session-duration">⏱️ 12-15 min</span>
+                    </div>
+
+                    <div class="session-card" onclick="loadSession(3)">
+                        <div class="session-number">3</div>
+                        <h3>📍 Repères et coordonnées</h3>
+                        <p>Comment placer des points dans un repère et calculer des coordonnées de vecteurs.</p>
+                        <span class="session-duration">⏱️ 15 min</span>
+                    </div>
+
+                    <div class="session-card" onclick="loadSession(4)">
+                        <div class="session-number">4</div>
+                        <h3>🎲 Déterminant de vecteurs</h3>
+                        <p>L'outil magique pour vérifier si deux vecteurs sont colinéaires. Calcul rapide et efficace !</p>
+                        <span class="session-duration">⏱️ 12 min</span>
+                    </div>
+
+                    <div class="session-card" onclick="loadSession(5)">
+                        <div class="session-number">5</div>
+                        <h3>🎯 Alignement et parallélisme</h3>
+                        <p>La grande finale : comment prouver que des points sont alignés ou que des droites sont parallèles.</p>
+                        <span class="session-duration">⏱️ 15 min</span>
+                    </div>
+                </div>
+
+                <div class="section" style="margin-top: 40px; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border: none;">
+                    <h2>💡 Comment ça marche ?</h2>
+                    <p style="font-size: 1.1em;">Chaque session suit le même schéma :</p>
+                    <ul style="margin-left: 30px; margin-top: 15px; font-size: 1.05em;">
+                        <li><strong>⚡ Flash-Cours</strong> : Explication courte et fun avec des exemples concrets</li>
+                        <li><strong>🎮 Pratique Assistée</strong> : Tu t'entraînes avec des indices si tu bloques</li>
+                        <li><strong>🏆 Boss de Fin</strong> : Mini-test pour valider que tu maîtrises</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-size: 1.1em; font-weight: bold; color: #f5576c;">
+                        Prends ton temps, y'a pas de chrono ! L'important c'est de COMPRENDRE, pas de rusher 🚀
+                    </p>
+                </div>
+            </div>
+
+            <!-- SESSION PAGES -->
+            <div id="session-1" class="hidden"></div>
+            <div id="session-2" class="hidden"></div>
+            <div id="session-3" class="hidden"></div>
+            <div id="session-4" class="hidden"></div>
+            <div id="session-5" class="hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSession = 0;
+        let questionAttempts = {};
+
+        function goHome() {
+            document.getElementById('home-page').classList.remove('hidden');
+            for(let i = 1; i <= 5; i++) {
+                document.getElementById('session-' + i).classList.add('hidden');
+            }
+            document.querySelector('.back-btn').classList.add('hidden');
+            document.getElementById('header-subtitle').textContent = 'Chapitre 7 : Les Vecteurs';
+            currentSession = 0;
+            window.scrollTo(0, 0);
+        }
+
+        function loadSession(sessionNum) {
+            currentSession = sessionNum;
+            document.getElementById('home-page').classList.add('hidden');
+            
+            for(let i = 1; i <= 5; i++) {
+                document.getElementById('session-' + i).classList.add('hidden');
+            }
+            
+            const sessionElement = document.getElementById('session-' + sessionNum);
+            sessionElement.innerHTML = getSessionContent(sessionNum);
+            sessionElement.classList.remove('hidden');
+            
+            document.querySelector('.back-btn').classList.remove('hidden');
+            document.getElementById('header-subtitle').textContent = getSessionTitle(sessionNum);
+            
+            window.scrollTo(0, 0);
+        }
+
+        function getSessionTitle(num) {
+            const titles = {
+                1: 'SESSION 1 : C\'est quoi un vecteur ?',
+                2: 'SESSION 2 : Vecteurs colinéaires',
+                3: 'SESSION 3 : Repères et coordonnées',
+                4: 'SESSION 4 : Déterminant de vecteurs',
+                5: 'SESSION 5 : Alignement et parallélisme'
+            };
+            return titles[num];
+        }
+
+        function getSessionContent(num) {
+            const sessions = {
+                1: getSession1Content(),
+                2: getSession2Content(),
+                3: getSession3Content(),
+                4: getSession4Content(),
+                5: getSession5Content()
+            };
+            return sessions[num];
+        }
+
+        function getSession1Content() {
+            return `
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 20%;"></div>
+                </div>
+
+                <div class="section">
+                    <h2>⚡ PHASE 1 - FLASH-COURS</h2>
+                    
+                    <p style="font-size: 1.2em; margin-bottom: 20px;">
+                        <strong>Yo Tess ! 👋</strong>
+                    </p>
+
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">
+                        Alors les vecteurs... T'as déjà utilisé Google Maps pour dire à quelqu'un comment venir chez toi ? 
+                        Genre "Tu vas 200m vers le nord, puis 100m vers l'est" ?
+                    </p>
+
+                    <div class="highlight">
+                        <p style="font-size: 1.2em; font-weight: bold;">
+                            🎉 Bah félicitations, tu fais déjà des vecteurs sans le savoir !
+                        </p>
+                    </div>
+
+                    <h3>🎯 Le Concept en 30 secondes</h3>
+                    
+                    <p style="font-size: 1.1em;">
+                        Un vecteur, c'est juste <strong>une flèche qui dit : "Va dans cette direction, sur cette distance"</strong>
+                    </p>
+
+                    <div class="example">
+                        <p><strong>Imagine sur Snap Maps :</strong></p>
+                        <p>❌ "Va à 500m" → <strong>Nul, dans quelle direction ?</strong></p>
+                        <p>✅ "Va 500m vers l'ouest" → <strong>Nickel, c'est un vecteur !</strong></p>
+                    </div>
+
+                    <div class="highlight">
+                        <p><strong>Un vecteur a TOUJOURS deux infos :</strong></p>
+                        <p>1️⃣ <strong>Direction</strong> (nord, sud, diagonal, peu importe)</p>
+                        <p>2️⃣ <strong>Longueur</strong> (combien de "cases" tu avances)</p>
+                    </div>
+
+                    <h3>📝 La notation qui fait peur (mais qui est juste un code)</h3>
+
+                    <p style="font-size: 1.1em; margin: 20px 0;">
+                        En maths, au lieu de dire "va 3 cases à droite et 2 cases en haut", on note :
+                    </p>
+
+                    <div class="formula">
+                        <span style="text-decoration: overline;">AB</span> = (3 ; 2) ou <span style="text-decoration: overline;">u</span> = (3 ; 2)
+                    </div>
+
+                    <p style="font-size: 1.05em; background: #fff; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                        C'est juste du langage condensé ! Le <strong>premier chiffre = horizontal</strong>, le <strong>deuxième = vertical</strong>.
+                    </p>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">📍 Exemple concret :</h4>
+                        <p>Tu es au point A (ta chambre) et tu veux aller au point B (le frigo). Sur le plan de ta maison :</p>
+                        <ul style="margin-left: 30px; margin-top: 10px;">
+                            <li>Tu fais 5 pas vers la droite</li>
+                            <li>Puis 3 pas vers le bas</li>
+                        </ul>
+                        <div class="formula" style="margin-top: 15px; font-size: 1.1em;">
+                            → <span style="text-decoration: overline;">AB</span> = (5 ; -3)
+                        </div>
+                        <p style="margin-top: 10px; font-style: italic;">
+                            *(Pourquoi -3 ? Parce qu'en maths, descendre = négatif)*
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🎮 PHASE 2 - PRATIQUE ASSISTÉE</h2>
+                    
+                    <div class="question-box">
+                        <h3>🤔 Petite question pour checker que tu suis :</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            Si je te dis que <strong><span style="text-decoration: overline;">CD</span> = (0 ; 4)</strong>, ça veut dire quoi en français ?
+                        </p>
+                        <p style="font-style: italic; color: #636e72;">Prends 10 secondes, réponds instinctivement !</p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '1-1')">
+                                A) On avance de 4 cases à droite
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '1-1')">
+                                B) On avance de 4 cases en diagonale
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '1-1')">
+                                C) On avance de 4 cases vers le haut
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '1-1')">
+                                D) On ne bouge pas du tout
+                            </button>
+                        </div>
+
+                        <div id="feedback-1-1" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🏆 PHASE 3 - BOSS DE FIN</h2>
+                    
+                    <div class="question-box">
+                        <h3>🎯 Mini-Test Final</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            Tu es au McDo (point M). Ton pote est à la bibliothèque (point B).<br>
+                            Pour y aller, tu dois faire : 3 rues vers l'ouest, puis 2 rues vers le nord.
+                        </p>
+                        <p style="font-weight: bold; margin-top: 15px;">
+                            Comment noter le vecteur <span style="text-decoration: overline;">MB</span> ?
+                        </p>
+                        <p style="font-style: italic; color: #636e72; font-size: 0.95em;">
+                            (Rappel : droite = positif, gauche = négatif / haut = positif, bas = négatif)
+                        </p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '1-2')">
+                                A) <span style="text-decoration: overline;">MB</span> = (3 ; 2)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '1-2')">
+                                B) <span style="text-decoration: overline;">MB</span> = (-3 ; 2)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '1-2')">
+                                C) <span style="text-decoration: overline;">MB</span> = (2 ; -3)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '1-2')">
+                                D) <span style="text-decoration: overline;">MB</span> = (-2 ; 3)
+                            </button>
+                        </div>
+
+                        <div id="feedback-1-2" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-left: 5px solid #f5576c;">
+                    <h2>✨ CE QU'ON A HACKÉ AUJOURD'HUI</h2>
+                    <div style="font-size: 1.1em;">
+                        <p>✅ Un vecteur = une <strong>direction</strong> + une <strong>distance</strong></p>
+                        <p>✅ Notation : <span style="text-decoration: overline;">AB</span> = (x ; y) où x = horizontal, y = vertical</p>
+                        <p>✅ Positif/négatif : droite(+)/gauche(-) et haut(+)/bas(-)</p>
+                        <p style="margin-top: 20px; font-weight: bold; color: #f5576c;">
+                            🎉 GG ! Tu viens de débloquer les bases des vecteurs !
+                        </p>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="nav-btn secondary" onclick="goHome()">← Retour à l'accueil</button>
+                    <button class="nav-btn primary" onclick="loadSession(2)">Session 2 : Vecteurs colinéaires →</button>
+                </div>
+            `;
+        }
+
+        function getSession2Content() {
+            return `
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 40%;"></div>
+                </div>
+
+                <div class="section">
+                    <h2>⚡ PHASE 1 - FLASH-COURS</h2>
+                    
+                    <p style="font-size: 1.2em; margin-bottom: 20px;">
+                        <strong>Welcome back Tess ! 🔥</strong>
+                    </p>
+
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">
+                        Aujourd'hui on parle de <strong>vecteurs colinéaires</strong>. Un nom qui fait peur pour un concept hyper simple.
+                    </p>
+
+                    <h3>🎯 C'est quoi des vecteurs colinéaires ?</h3>
+
+                    <div class="highlight">
+                        <p style="font-size: 1.2em; font-weight: bold;">
+                            Deux vecteurs sont colinéaires quand ils pointent dans la <strong>même direction</strong> (ou la direction opposée).
+                        </p>
+                        <p style="margin-top: 10px;">
+                            C'est comme si tu regardes deux flèches : soit elles vont dans le même sens, soit l'une va exactement à l'opposé de l'autre.
+                        </p>
+                    </div>
+
+                    <div class="example">
+                        <p><strong>🚗 Imagine deux voitures :</strong></p>
+                        <p>✅ Voiture 1 : roule vers le nord à 50 km/h</p>
+                        <p>✅ Voiture 2 : roule vers le nord à 100 km/h</p>
+                        <p style="margin-top: 10px; font-weight: bold;">→ Même direction, vitesses différentes = vecteurs colinéaires !</p>
+                        <p style="margin-top: 15px;">✅ Voiture 3 : roule vers le SUD à 30 km/h</p>
+                        <p style="font-weight: bold;">→ Direction opposée = aussi colinéaires avec les deux autres !</p>
+                    </div>
+
+                    <h3>📐 Comment on le vérifie en maths ?</h3>
+
+                    <p style="font-size: 1.1em; margin: 20px 0;">
+                        Si <span style="text-decoration: overline;">u</span> = (x ; y) et <span style="text-decoration: overline;">v</span> = (x' ; y'), ils sont colinéaires si :
+                    </p>
+
+                    <div class="formula">
+                        Il existe un nombre k tel que : <span style="text-decoration: overline;">v</span> = k × <span style="text-decoration: overline;">u</span>
+                    </div>
+
+                    <p style="font-size: 1.05em; background: #fff; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                        Autrement dit : <strong>x' = k × x</strong> ET <strong>y' = k × y</strong>
+                    </p>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">📍 Exemple concret :</h4>
+                        <p><span style="text-decoration: overline;">u</span> = (2 ; 3) et <span style="text-decoration: overline;">v</span> = (6 ; 9)</p>
+                        <p style="margin-top: 10px;">Est-ce qu'ils sont colinéaires ?</p>
+                        <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 8px;">
+                            <p>On cherche k :</p>
+                            <p>• 6 = k × 2 → donc k = 3</p>
+                            <p>• 9 = k × 3 → donc k = 3</p>
+                            <p style="margin-top: 10px; font-weight: bold; color: #00b894;">✅ Même k pour les deux → ils sont colinéaires !</p>
+                            <p style="margin-top: 10px;">On peut écrire : <span style="text-decoration: overline;">v</span> = 3 × <span style="text-decoration: overline;">u</span></p>
+                        </div>
+                    </div>
+
+                    <div class="highlight">
+                        <p><strong>💡 Astuce de pro :</strong></p>
+                        <p>Si k est positif → même sens</p>
+                        <p>Si k est négatif → sens opposés</p>
+                        <p>Si k = 1 → les vecteurs sont égaux</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🎮 PHASE 2 - PRATIQUE ASSISTÉE</h2>
+                    
+                    <div class="question-box">
+                        <h3>🤔 À toi de jouer !</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            <span style="text-decoration: overline;">u</span> = (4 ; -2) et <span style="text-decoration: overline;">v</span> = (-8 ; 4)
+                        </p>
+                        <p style="font-weight: bold;">Ces deux vecteurs sont-ils colinéaires ?</p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '2-1')">
+                                A) Non, ils ne sont pas colinéaires
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '2-1')">
+                                B) Oui, avec k = -2 (sens opposés)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '2-1')">
+                                C) Oui, avec k = 2 (même sens)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '2-1')">
+                                D) Impossible à déterminer
+                            </button>
+                        </div>
+
+                        <div id="feedback-2-1" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🏆 PHASE 3 - BOSS DE FIN</h2>
+                    
+                    <div class="question-box">
+                        <h3>🎯 Challenge Final</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            On te donne : <span style="text-decoration: overline;">u</span> = (3 ; 5)
+                        </p>
+                        <p style="font-weight: bold; margin-top: 15px;">
+                            Quel vecteur parmi ces choix est colinéaire à <span style="text-decoration: overline;">u</span> ?
+                        </p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '2-2')">
+                                A) <span style="text-decoration: overline;">v</span> = (5 ; 3)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '2-2')">
+                                B) <span style="text-decoration: overline;">v</span> = (3 ; -5)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '2-2')">
+                                C) <span style="text-decoration: overline;">v</span> = (6 ; 10)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '2-2')">
+                                D) <span style="text-decoration: overline;">v</span> = (3 ; 15)
+                            </button>
+                        </div>
+
+                        <div id="feedback-2-2" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-left: 5px solid #f5576c;">
+                    <h2>✨ RÉCAP SESSION 2</h2>
+                    <div style="font-size: 1.1em;">
+                        <p>✅ Colinéaires = <strong>même direction</strong> (ou opposée)</p>
+                        <p>✅ Test : <span style="text-decoration: overline;">v</span> = k × <span style="text-decoration: overline;">u</span> (cherche si k existe)</p>
+                        <p>✅ k positif = même sens / k négatif = sens opposés</p>
+                        <p style="margin-top: 20px; font-weight: bold; color: #f5576c;">
+                            🔥 Tu gères ! Prochaine étape : les repères !
+                        </p>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="nav-btn secondary" onclick="loadSession(1)">← Session 1</button>
+                    <button class="nav-btn primary" onclick="loadSession(3)">Session 3 : Repères →</button>
+                </div>
+            `;
+        }
+
+        function getSession3Content() {
+            return `
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;"></div>
+                </div>
+
+                <div class="section">
+                    <h2>⚡ PHASE 1 - FLASH-COURS</h2>
+                    
+                    <p style="font-size: 1.2em; margin-bottom: 20px;">
+                        <strong>On monte d'un cran Tess ! 📈</strong>
+                    </p>
+
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">
+                        Jusqu'ici on a parlé de vecteurs dans l'abstrait. Maintenant on va les <strong>placer dans un repère</strong>.
+                    </p>
+
+                    <h3>🗺️ C'est quoi un repère ?</h3>
+
+                    <div class="highlight">
+                        <p style="font-size: 1.2em; font-weight: bold;">
+                            Un repère, c'est juste un système de coordonnées avec une origine et deux axes.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            Comme sur une carte au trésor : tu as un point de départ (O) et deux directions (axe horizontal x, axe vertical y).
+                        </p>
+                    </div>
+
+                    <div class="visual-box">
+                        <p style="font-size: 1.1em; margin-bottom: 15px;"><strong>Repère orthonormé (O, I, J)</strong></p>
+                        <p>O = origine (le point de départ)</p>
+                        <p>I = point qui définit l'axe des x (horizontal)</p>
+                        <p>J = point qui définit l'axe des y (vertical)</p>
+                        <div style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                            <p style="font-size: 0.95em; color: #636e72;">
+                                (Imagine un grand signe + avec O au centre, I à droite, J en haut)
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3>📍 Coordonnées d'un point</h3>
+
+                    <p style="font-size: 1.1em; margin: 20px 0;">
+                        Quand tu as un point A dans un repère, tu peux noter ses coordonnées :
+                    </p>
+
+                    <div class="formula">
+                        A(x<sub>A</sub> ; y<sub>A</sub>)
+                    </div>
+
+                    <p style="font-size: 1.05em; background: #fff; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                        x<sub>A</sub> = à quelle distance à droite (ou gauche si négatif) du point O<br>
+                        y<sub>A</sub> = à quelle distance en haut (ou en bas si négatif) du point O
+                    </p>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">📍 Exemple :</h4>
+                        <p>A(3 ; 2) signifie :</p>
+                        <ul style="margin-left: 30px; margin-top: 10px;">
+                            <li>Pars de O</li>
+                            <li>Avance de 3 cases vers la droite</li>
+                            <li>Monte de 2 cases</li>
+                            <li>Tu es arrivé au point A !</li>
+                        </ul>
+                    </div>
+
+                    <h3>🎯 Coordonnées d'un vecteur dans un repère</h3>
+
+                    <div class="highlight">
+                        <p style="font-size: 1.1em;">
+                            Si tu as deux points A(x<sub>A</sub> ; y<sub>A</sub>) et B(x<sub>B</sub> ; y<sub>B</sub>), alors :
+                        </p>
+                        <div class="formula" style="margin-top: 15px;">
+                            <span style="text-decoration: overline;">AB</span> = (x<sub>B</sub> - x<sub>A</sub> ; y<sub>B</sub> - y<sub>A</sub>)
+                        </div>
+                        <p style="margin-top: 15px; font-weight: bold;">
+                            Autrement dit : tu fais "arrivée MOINS départ" pour chaque coordonnée !
+                        </p>
+                    </div>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">🔢 Calcul concret :</h4>
+                        <p>A(1 ; 3) et B(5 ; 7)</p>
+                        <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 8px;">
+                            <p><span style="text-decoration: overline;">AB</span> = (x<sub>B</sub> - x<sub>A</sub> ; y<sub>B</sub> - y<sub>A</sub>)</p>
+                            <p style="margin-top: 5px;"><span style="text-decoration: overline;">AB</span> = (5 - 1 ; 7 - 3)</p>
+                            <p style="margin-top: 5px; font-weight: bold; color: #00b894;"><span style="text-decoration: overline;">AB</span> = (4 ; 4)</p>
+                        </div>
+                        <p style="margin-top: 10px; font-style: italic;">
+                            Pour aller de A à B, tu avances de 4 vers la droite et 4 vers le haut !
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🎮 PHASE 2 - PRATIQUE ASSISTÉE</h2>
+                    
+                    <div class="question-box">
+                        <h3>🤔 Calcul de vecteur</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            On a : A(2 ; 5) et B(7 ; 1)
+                        </p>
+                        <p style="font-weight: bold;">Quelles sont les coordonnées du vecteur <span style="text-decoration: overline;">AB</span> ?</p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '3-1')">
+                                A) <span style="text-decoration: overline;">AB</span> = (9 ; 6)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '3-1')">
+                                B) <span style="text-decoration: overline;">AB</span> = (5 ; -4)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '3-1')">
+                                C) <span style="text-decoration: overline;">AB</span> = (-5 ; 4)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '3-1')">
+                                D) <span style="text-decoration: overline;">AB</span> = (5 ; 4)
+                            </button>
+                        </div>
+
+                        <div id="feedback-3-1" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🏆 PHASE 3 - BOSS DE FIN</h2>
+                    
+                    <div class="question-box">
+                        <h3>🎯 Challenge : trouver le point manquant</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            On sait que <span style="text-decoration: overline;">CD</span> = (3 ; -2) et que C(1 ; 4).
+                        </p>
+                        <p style="font-weight: bold; margin-top: 15px;">
+                            Quelles sont les coordonnées du point D ?
+                        </p>
+                        <p style="font-style: italic; color: #636e72; font-size: 0.95em; margin-top: 10px;">
+                            (Indice : utilise la formule à l'envers !)
+                        </p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '3-2')">
+                                A) D(-2 ; 6)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '3-2')">
+                                B) D(4 ; 2)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '3-2')">
+                                C) D(4 ; 6)
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '3-2')">
+                                D) D(3 ; 2)
+                            </button>
+                        </div>
+
+                        <div id="feedback-3-2" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-left: 5px solid #f5576c;">
+                    <h2>✨ RÉCAP SESSION 3</h2>
+                    <div style="font-size: 1.1em;">
+                        <p>✅ Repère = origine O + axes (x horizontal, y vertical)</p>
+                        <p>✅ Point A(x ; y) = position dans le repère</p>
+                        <p>✅ <span style="text-decoration: overline;">AB</span> = (x<sub>B</sub> - x<sub>A</sub> ; y<sub>B</sub> - y<sub>A</sub>) → arrivée MOINS départ</p>
+                        <p style="margin-top: 20px; font-weight: bold; color: #f5576c;">
+                            💪 T'es en train de maîtriser ! Plus que 2 sessions !
+                        </p>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="nav-btn secondary" onclick="loadSession(2)">← Session 2</button>
+                    <button class="nav-btn primary" onclick="loadSession(4)">Session 4 : Déterminant →</button>
+                </div>
+            `;
+        }
+
+        function getSession4Content() {
+            return `
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;"></div>
+                </div>
+
+                <div class="section">
+                    <h2>⚡ PHASE 1 - FLASH-COURS</h2>
+                    
+                    <p style="font-size: 1.2em; margin-bottom: 20px;">
+                        <strong>L'outil magique arrive Tess ! 🪄</strong>
+                    </p>
+
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">
+                        Tu te souviens de la Session 2 où on cherchait si deux vecteurs étaient colinéaires en testant plein de k ?<br>
+                        Bah là, je vais te montrer <strong>LA méthode ultra-rapide</strong> : le déterminant !
+                    </p>
+
+                    <h3>🎲 C'est quoi le déterminant ?</h3>
+
+                    <div class="highlight">
+                        <p style="font-size: 1.2em; font-weight: bold;">
+                            Le déterminant de deux vecteurs, c'est UN SEUL NOMBRE qui te dit direct s'ils sont colinéaires ou pas.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            C'est comme un détecteur de colinéarité instantané ! 🚨
+                        </p>
+                    </div>
+
+                    <h3>📐 La formule (super simple)</h3>
+
+                    <p style="font-size: 1.1em; margin: 20px 0;">
+                        Si <span style="text-decoration: overline;">u</span> = (x ; y) et <span style="text-decoration: overline;">v</span> = (x' ; y'), leur déterminant est :
+                    </p>
+
+                    <div class="formula">
+                        det(<span style="text-decoration: overline;">u</span>, <span style="text-decoration: overline;">v</span>) = x × y' - y × x'
+                    </div>
+
+                    <p style="font-size: 1.05em; background: #fff; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                        <strong>Méthode mnémotechnique :</strong><br>
+                        • Tu fais une <strong>croix</strong> : premier de u × deuxième de v<br>
+                        • Puis tu ENLÈVES : deuxième de u × premier de v
+                    </p>
+
+                    <div class="highlight">
+                        <p style="font-size: 1.2em; font-weight: bold;">🎯 LA RÈGLE D'OR :</p>
+                        <p style="margin-top: 10px;">✅ Si déterminant = 0 → les vecteurs sont <strong>COLINÉAIRES</strong></p>
+                        <p>❌ Si déterminant ≠ 0 → les vecteurs sont <strong>NON COLINÉAIRES</strong></p>
+                    </div>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">🔢 Exemple 1 :</h4>
+                        <p><span style="text-decoration: overline;">u</span> = (2 ; 3) et <span style="text-decoration: overline;">v</span> = (4 ; 6)</p>
+                        <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 8px;">
+                            <p>det(<span style="text-decoration: overline;">u</span>, <span style="text-decoration: overline;">v</span>) = 2 × 6 - 3 × 4</p>
+                            <p style="margin-top: 5px;">= 12 - 12</p>
+                            <p style="margin-top: 5px; font-weight: bold; color: #00b894;">= 0 ✅</p>
+                            <p style="margin-top: 10px; font-weight: bold;">→ Déterminant = 0, donc ils sont COLINÉAIRES !</p>
+                        </div>
+                    </div>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">🔢 Exemple 2 :</h4>
+                        <p><span style="text-decoration: overline;">u</span> = (1 ; 2) et <span style="text-decoration: overline;">v</span> = (3 ; 4)</p>
+                        <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 8px;">
+                            <p>det(<span style="text-decoration: overline;">u</span>, <span style="text-decoration: overline;">v</span>) = 1 × 4 - 2 × 3</p>
+                            <p style="margin-top: 5px;">= 4 - 6</p>
+                            <p style="margin-top: 5px; font-weight: bold; color: #d63031;">= -2 ≠ 0 ❌</p>
+                            <p style="margin-top: 10px; font-weight: bold;">→ Ils ne sont PAS colinéaires !</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight">
+                        <p><strong>💡 Pourquoi c'est génial ?</strong></p>
+                        <p>• Calcul ultra-rapide (2 multiplications, 1 soustraction)</p>
+                        <p>• Pas besoin de chercher k pendant 10 ans</p>
+                        <p>• Réponse instantanée : 0 ou pas 0 !</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🎮 PHASE 2 - PRATIQUE ASSISTÉE</h2>
+                    
+                    <div class="question-box">
+                        <h3>🤔 Calcule le déterminant</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            <span style="text-decoration: overline;">u</span> = (3 ; -1) et <span style="text-decoration: overline;">v</span> = (6 ; -2)
+                        </p>
+                        <p style="font-weight: bold;">Calcule det(<span style="text-decoration: overline;">u</span>, <span style="text-decoration: overline;">v</span>). Que peux-tu en conclure ?</p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '4-1')">
+                                A) det = 12, ils ne sont pas colinéaires
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '4-1')">
+                                B) det = 0, ils sont colinéaires
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '4-1')">
+                                C) det = -12, ils ne sont pas colinéaires
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '4-1')">
+                                D) det = 6, ils sont colinéaires
+                            </button>
+                        </div>
+
+                        <div id="feedback-4-1" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🏆 PHASE 3 - BOSS DE FIN</h2>
+                    
+                    <div class="question-box">
+                        <h3>🎯 Challenge : application en géométrie</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            On a trois points : A(1 ; 2), B(3 ; 5) et C(5 ; 8)
+                        </p>
+                        <p style="font-weight: bold; margin-top: 15px;">
+                            Les vecteurs <span style="text-decoration: overline;">AB</span> et <span style="text-decoration: overline;">AC</span> sont-ils colinéaires ?
+                        </p>
+                        <p style="font-style: italic; color: #636e72; font-size: 0.95em; margin-top: 10px;">
+                            (N'oublie pas de calculer d'abord les coordonnées des vecteurs !)
+                        </p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '4-2')">
+                                A) Non, det = 2
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '4-2')">
+                                B) Oui, det = 0
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '4-2')">
+                                C) Non, det = -6
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '4-2')">
+                                D) Non, det = 12
+                            </button>
+                        </div>
+
+                        <div id="feedback-4-2" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border-left: 5px solid #f5576c;">
+                    <h2>✨ RÉCAP SESSION 4</h2>
+                    <div style="font-size: 1.1em;">
+                        <p>✅ Déterminant = x × y' - y × x' (méthode de la croix)</p>
+                        <p>✅ det = 0 → vecteurs COLINÉAIRES</p>
+                        <p>✅ det ≠ 0 → vecteurs NON COLINÉAIRES</p>
+                        <p>✅ Méthode ultra-rapide, plus besoin de chercher k !</p>
+                        <p style="margin-top: 20px; font-weight: bold; color: #f5576c;">
+                            🔥 Plus qu'une session ! Tu vas tout déchirer !
+                        </p>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="nav-btn secondary" onclick="loadSession(3)">← Session 3</button>
+                    <button class="nav-btn primary" onclick="loadSession(5)">Session 5 : La Grande Finale →</button>
+                </div>
+            `;
+        }
+
+        function getSession5Content() {
+            return `
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+
+                <div class="section">
+                    <h2>⚡ PHASE 1 - FLASH-COURS</h2>
+                    
+                    <p style="font-size: 1.2em; margin-bottom: 20px;">
+                        <strong>LA GRANDE FINALE Tess ! 🏆</strong>
+                    </p>
+
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">
+                        Aujourd'hui on réunit TOUT ce qu'on a appris pour résoudre des problèmes de géométrie comme une pro !
+                    </p>
+
+                    <h3>🎯 Alignement de points</h3>
+
+                    <div class="highlight">
+                        <p style="font-size: 1.2em; font-weight: bold;">
+                            Trois points A, B et C sont alignés si et seulement si les vecteurs <span style="text-decoration: overline;">AB</span> et <span style="text-decoration: overline;">AC</span> sont colinéaires.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            Logique : si B et C sont tous les deux "dans la même direction" depuis A, alors ils sont forcément sur la même ligne !
+                        </p>
+                    </div>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">📍 Méthode pour prouver l'alignement :</h4>
+                        <div style="padding: 15px; background: white; border-radius: 8px;">
+                            <p><strong>Étape 1 :</strong> Calcule <span style="text-decoration: overline;">AB</span> = (x<sub>B</sub> - x<sub>A</sub> ; y<sub>B</sub> - y<sub>A</sub>)</p>
+                            <p style="margin-top: 8px;"><strong>Étape 2 :</strong> Calcule <span style="text-decoration: overline;">AC</span> = (x<sub>C</sub> - x<sub>A</sub> ; y<sub>C</sub> - y<sub>A</sub>)</p>
+                            <p style="margin-top: 8px;"><strong>Étape 3 :</strong> Calcule det(<span style="text-decoration: overline;">AB</span>, <span style="text-decoration: overline;">AC</span>)</p>
+                            <p style="margin-top: 8px; font-weight: bold;">✅ Si det = 0 → A, B, C alignés !</p>
+                            <p style="margin-top: 8px; font-weight: bold;">❌ Si det ≠ 0 → Pas alignés</p>
+                        </div>
+                    </div>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">🔢 Exemple complet :</h4>
+                        <p>A(1 ; 2), B(3 ; 4) et C(5 ; 6) sont-ils alignés ?</p>
+                        <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 8px;">
+                            <p><span style="text-decoration: overline;">AB</span> = (3-1 ; 4-2) = (2 ; 2)</p>
+                            <p><span style="text-decoration: overline;">AC</span> = (5-1 ; 6-2) = (4 ; 4)</p>
+                            <p style="margin-top: 10px;">det(<span style="text-decoration: overline;">AB</span>, <span style="text-decoration: overline;">AC</span>) = 2×4 - 2×4 = 8 - 8 = 0</p>
+                            <p style="margin-top: 10px; font-weight: bold; color: #00b894;">✅ det = 0 donc A, B, C sont alignés !</p>
+                        </div>
+                    </div>
+
+                    <h3>📏 Parallélisme de droites</h3>
+
+                    <div class="highlight">
+                        <p style="font-size: 1.2em; font-weight: bold;">
+                            Deux droites (AB) et (CD) sont parallèles si et seulement si les vecteurs <span style="text-decoration: overline;">AB</span> et <span style="text-decoration: overline;">CD</span> sont colinéaires.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            Parallèles = même direction → donc vecteurs colinéaires !
+                        </p>
+                    </div>
+
+                    <div class="example">
+                        <h4 style="margin-bottom: 15px;">📍 Méthode pour le parallélisme :</h4>
+                        <div style="padding: 15px; background: white; border-radius: 8px;">
+                            <p><strong>Étape 1 :</strong> Calcule <span style="text-decoration: overline;">AB</span></p>
+                            <p style="margin-top: 8px;"><strong>Étape 2 :</strong> Calcule <span style="text-decoration: overline;">CD</span></p>
+                            <p style="margin-top: 8px;"><strong>Étape 3 :</strong> Calcule det(<span style="text-decoration: overline;">AB</span>, <span style="text-decoration: overline;">CD</span>)</p>
+                            <p style="margin-top: 8px; font-weight: bold;">✅ Si det = 0 → (AB) // (CD) !</p>
+                            <p style="margin-top: 8px; font-weight: bold;">❌ Si det ≠ 0 → Pas parallèles</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight">
+                        <p><strong>💡 Astuce de pro :</strong></p>
+                        <p>• Alignement : on regarde si 3 points sont sur la même ligne</p>
+                        <p>• Parallélisme : on regarde si 2 droites ont la même direction</p>
+                        <p><strong>Mais dans les deux cas → on vérifie la colinéarité avec le déterminant !</strong></p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🎮 PHASE 2 - PRATIQUE ASSISTÉE</h2>
+                    
+                    <div class="question-box">
+                        <h3>🤔 Test d'alignement</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            A(0 ; 1), B(2 ; 3) et C(4 ; 5)
+                        </p>
+                        <p style="font-weight: bold;">Ces trois points sont-ils alignés ?</p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '5-1')">
+                                A) Oui, car det(<span style="text-decoration: overline;">AB</span>, <span style="text-decoration: overline;">AC</span>) = 0
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '5-1')">
+                                B) Non, car det(<span style="text-decoration: overline;">AB</span>, <span style="text-decoration: overline;">AC</span>) = 2
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '5-1')">
+                                C) Non, car det(<span style="text-decoration: overline;">AB</span>, <span style="text-decoration: overline;">AC</span>) = -4
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '5-1')">
+                                D) Impossible à déterminer
+                            </button>
+                        </div>
+
+                        <div id="feedback-5-1" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🏆 PHASE 3 - BOSS DE FIN ULTIME</h2>
+                    
+                    <div class="question-box">
+                        <h3>🎯 Le Grand Challenge Final</h3>
+                        <p style="font-size: 1.15em; margin-bottom: 10px;">
+                            On a quatre points : A(1 ; 1), B(3 ; 2), C(2 ; 4) et D(4 ; 5)
+                        </p>
+                        <p style="font-weight: bold; margin-top: 15px;">
+                            Les droites (AB) et (CD) sont-elles parallèles ?
+                        </p>
+                        <p style="font-style: italic; color: #636e72; font-size: 0.95em; margin-top: 10px;">
+                            (Calcule les vecteurs puis le déterminant !)
+                        </p>
+
+                        <div class="options">
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '5-2')">
+                                A) Non, det = 2
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'correct', '5-2')">
+                                B) Oui, det = 0
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '5-2')">
+                                C) Non, det = -1
+                            </button>
+                            <button class="option-btn" onclick="checkAnswer(this, 'wrong', '5-2')">
+                                D) Non, det = 4
+                            </button>
+                        </div>
+
+                        <div id="feedback-5-2" class="feedback"></div>
+                    </div>
+                </div>
+
+                <div class="section" style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); border-left: 5px solid #f5576c;">
+                    <h2>🎉 FÉLICITATIONS TESS !</h2>
+                    <div style="font-size: 1.15em;">
+                        <p style="font-weight: bold; color: #2d3436; font-size: 1.3em; margin-bottom: 15px;">
+                            TU AS COMPLÉTÉ LE CHAPITRE 7 ! 🏆
+                        </p>
+                        <p>Tu maîtrises maintenant :</p>
+                        <ul style="margin-left: 30px; margin-top: 10px;">
+                            <li>✅ Les vecteurs et leurs coordonnées</li>
+                            <li>✅ La colinéarité</li>
+                            <li>✅ Les repères et le calcul de coordonnées</li>
+                            <li>✅ Le déterminant (l'arme ultime !)</li>
+                            <li>✅ L'alignement de points</li>
+                            <li>✅ Le parallélisme de droites</li>
+                        </ul>
+                        <p style="margin-top: 20px; font-weight: bold; color: #d63031;">
+                            T'es prête pour le Brevet et la Seconde ! Continue comme ça ! 🚀
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); border: none;">
+                    <h2>📚 RÉCAP GÉNÉRAL - Tout le Chapitre 7</h2>
+                    
+                    <table>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Formule/Méthode</th>
+                            <th>À retenir</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Vecteur</strong></td>
+                            <td><span style="text-decoration: overline;">AB</span> = (x ; y)</td>
+                            <td>Direction + distance</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Coordonnées</strong></td>
+                            <td><span style="text-decoration: overline;">AB</span> = (x<sub>B</sub>-x<sub>A</sub> ; y<sub>B</sub>-y<sub>A</sub>)</td>
+                            <td>Arrivée MOINS départ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Colinéarité</strong></td>
+                            <td><span style="text-decoration: overline;">v</span> = k × <span style="text-decoration: overline;">u</span></td>
+                            <td>Même direction</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Déterminant</strong></td>
+                            <td>det = x×y' - y×x'</td>
+                            <td>Si = 0 → colinéaires</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Alignement</strong></td>
+                            <td>det(<span style="text-decoration: overline;">AB</span>, <span style="text-decoration: overline;">AC</span>) = 0</td>
+                            <td>3 points sur 1 ligne</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Parallélisme</strong></td>
+                            <td>det(<span style="text-decoration: overline;">AB</span>, <span style="text-decoration: overline;">CD</span>) = 0</td>
+                            <td>2 droites // direction</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="nav-btn secondary" onclick="loadSession(4)">← Session 4</button>
+                    <button class="nav-btn primary" onclick="goHome()">🏠 Retour à l'accueil</button>
+                </div>
+            `;
+        }
+
+        function checkAnswer(button, result, questionId) {
+            const allButtons = button.parentElement.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('feedback-' + questionId);
+            
+            allButtons.forEach(btn => btn.style.pointerEvents = 'none');
+            
+            if (!questionAttempts[questionId]) {
+                questionAttempts[questionId] = 0;
+            }
+            questionAttempts[questionId]++;
+            
+            if (result === 'correct') {
+                button.classList.add('correct');
+                feedback.className = 'feedback success';
+                feedback.style.display = 'block';
+                feedback.innerHTML = getCorrectFeedback(questionId);
+            } else {
+                button.classList.add('wrong');
+                feedback.className = 'feedback hint';
+                feedback.style.display = 'block';
+                feedback.innerHTML = getHintFeedback(questionId, questionAttempts[questionId]);
+                
+                setTimeout(() => {
+                    allButtons.forEach(btn => {
+                        if (!btn.classList.contains('correct') && !btn.classList.contains('wrong')) {
+                            btn.style.pointerEvents = 'auto';
+                        }
+                    });
+                }, 2000);
+            }
+        }
+
+        function getCorrectFeedback(questionId) {
+            const feedbacks = {
+                '1-1': '<span class="emoji">🎉</span><strong>EXACTEMENT !</strong><br>Le premier chiffre est 0, donc pas de déplacement horizontal. Le deuxième chiffre est 4, donc on monte de 4 cases ! C\'est comme prendre l\'ascenseur sans changer de rue 🚀',
+                '1-2': '<span class="emoji">🏆</span><strong>BRAVO TESS !</strong><br>Ouest = gauche = négatif → -3<br>Nord = haut = positif → +2<br>Tu maîtrises le code des vecteurs ! 🎯',
+                '2-1': '<span class="emoji">🎉</span><strong>PERFECT !</strong><br>-8 = k × 4 → k = -2<br>4 = k × (-2) → k = -2<br>Même k (négatif) = colinéaires en sens opposés ! 🔄',
+                '2-2': '<span class="emoji">🏆</span><strong>EXACTEMENT !</strong><br>(6 ; 10) = 2 × (3 ; 5) avec k = 2<br>C\'est le double de <span style="text-decoration: overline;">u</span>, donc colinéaires ! 💪',
+                '3-1': '<span class="emoji">🎉</span><strong>NICKEL !</strong><br><span style="text-decoration: overline;">AB</span> = (7-2 ; 1-5) = (5 ; -4)<br>Arrivée MOINS départ, tu as tout compris ! 🚀',
+                '3-2': '<span class="emoji">🏆</span><strong>BRAVO !</strong><br>Si <span style="text-decoration: overline;">CD</span> = (3 ; -2) et C(1 ; 4), alors :<br>x<sub>D</sub> = 1 + 3 = 4<br>y<sub>D</sub> = 4 + (-2) = 2<br>Donc D(4 ; 2) ! 🎯',
+                '4-1': '<span class="emoji">🎉</span><strong>EXCELLENT !</strong><br>det = 3×(-2) - (-1)×6 = -6 - (-6) = -6 + 6 = 0<br>Déterminant = 0 donc colinéaires ! Tu gères le calcul ! 💪',
+                '4-2': '<span class="emoji">🏆</span><strong>CHAMPION.NE !</strong><br><span style="text-decoration: overline;">AB</span> = (2 ; 3) et <span style="text-decoration: overline;">AC</span> = (4 ; 6)<br>det = 2×6 - 3×4 = 12 - 12 = 0<br>Ils sont colinéaires ! 🔥',
+                '5-1': '<span class="emoji">🎉</span><strong>PARFAIT !</strong><br><span style="text-decoration: overline;">AB</span> = (2 ; 2) et <span style="text-decoration: overline;">AC</span> = (4 ; 4)<br>det = 2×4 - 2×4 = 0<br>A, B, C sont bien alignés ! 📏',
+                '5-2': '<span class="emoji">🏆</span><strong>INCROYABLE TESS !</strong><br><span style="text-decoration: overline;">AB</span> = (2 ; 1) et <span style="text-decoration: overline;">CD</span> = (2 ; 1)<br>det = 2×1 - 1×2 = 0<br>(AB) et (CD) sont parallèles ! TU AS TOUT DÉCHIRÉ ! 🎉'
+            };
+            return feedbacks[questionId] || '<span class="emoji">🎉</span><strong>Bravo !</strong>';
+        }
+
+        function getHintFeedback(questionId, attempt) {
+            const hints = {
+                '1-1': [
+                    '<span class="emoji">🤔</span><strong>Pas tout à fait...</strong><br>Regarde le <strong>premier chiffre</strong> du vecteur (0 ; 4).<br>Il vaut combien ? Qu\'est-ce que ça signifie pour le déplacement horizontal ?',
+                    '<span class="emoji">💡</span><strong>Indice :</strong><br>Quand le premier chiffre = 0, ça veut dire qu\'on ne bouge PAS à droite ou à gauche.<br>On se déplace seulement avec le 4... dans quelle direction ?'
+                ],
+                '1-2': [
+                    '<span class="emoji">🤔</span><strong>Presque !</strong><br>Pense aux directions :<br>• Ouest (gauche) = positif ou négatif ?<br>• Nord (haut) = positif ou négatif ?',
+                    '<span class="emoji">💡</span><strong>Indice :</strong><br>Ouest = GAUCHE = négatif<br>Nord = HAUT = positif<br>3 rues à gauche = ? et 2 rues en haut = ?'
+                ],
+                '2-1': [
+                    '<span class="emoji">🤔</span><strong>Vérifie ton calcul...</strong><br>-8 = k × 4 → k = ?<br>4 = k × (-2) → k = ?<br>Les deux k sont-ils égaux ?',
+                    '<span class="emoji">💡</span><strong>Indice :</strong><br>-8 ÷ 4 = -2<br>4 ÷ (-2) = -2<br>Même k → colinéaires ! Et k est négatif → sens opposés'
+                ],
+                '2-2': [
+                    '<span class="emoji">🤔</span><strong>Regarde bien...</strong><br>Compare les coordonnées :<br>(3 ; 5) et (6 ; 10)<br>Qu\'est-ce qui relie ces nombres ?',
+                    '<span class="emoji">💡</span><strong>Indice :</strong><br>6 = 2 × 3 et 10 = 2 × 5<br>Donc (6 ; 10) = 2 × (3 ; 5) → colinéaires avec k = 2'
+                ],
+                '3-1': [
+                    '<span class="emoji">🤔</span><strong>Attention à la formule...</strong><br><span style="text-decoration: overline;">AB</span> = (x<sub>B</sub> - x<sub>A</sub> ; y<sub>B</sub> - y<sub>A</sub>)<br>C\'est ARRIVÉE moins DÉPART !',
+                    '<span class="emoji">💡</span><strong>Calcul détaillé :</strong><br>x : 7 - 2 = 5<br>y : 1 - 5 = -4<br>Donc <span style="text-decoration: overline;">AB</span> = (5 ; -4)'
+                ],
+                '3-2': [
+                    '<span class="emoji">🤔</span><strong>Pense à l\'inverse...</strong><br>Si <span style="text-decoration: overline;">CD</span> = (3 ; -2), ça veut dire :<br>x<sub>D</sub> - x<sub>C</sub> = 3<br>y<sub>D</sub> - y<sub>C</sub> = -2',
+                    '<span class="emoji">💡</span><strong>Résolution :</strong><br>x<sub>D</sub> = x<sub>C</sub> + 3 = 1 + 3 = 4<br>y<sub>D</sub> = y<sub>C</sub> + (-2) = 4 - 2 = 2'
+                ],
+                '4-1': [
+                    '<span class="emoji">🤔</span><strong>Revois le calcul...</strong><br>det = x × y\' - y × x\'<br>det = 3 × (-2) - (-1) × 6',
+                    '<span class="emoji">💡</span><strong>Détail :</strong><br>3 × (-2) = -6<br>(-1) × 6 = -6<br>-6 - (-6) = -6 + 6 = 0'
+                ],
+                '4-2': [
+                    '<span class="emoji">🤔</span><strong>N\'oublie pas...</strong><br>Calcule d\'abord les vecteurs !<br><span style="text-decoration: overline;">AB</span> = (? ; ?) et <span style="text-decoration: overline;">AC</span> = (? ; ?)',
+                    '<span class="emoji">💡</span><strong>Solution :</strong><br><span style="text-decoration: overline;">AB</span> = (2 ; 3)<br><span style="text-decoration: overline;">AC</span> = (4 ; 6)<br>det = 2×6 - 3×4 = 0'
+                ],
+                '5-1': [
+                    '<span class="emoji">🤔</span><strong>Calcule les vecteurs...</strong><br><span style="text-decoration: overline;">AB</span> = (2-0 ; 3-1) = ?<br><span style="text-decoration: overline;">AC</span> = (4-0 ; 5-1) = ?',
+                    '<span class="emoji">💡</span><strong>Calcul complet :</strong><br><span style="text-decoration: overline;">AB</span> = (2 ; 2)<br><span style="text-decoration: overline;">AC</span> = (4 ; 4)<br>det = 2×4 - 2×4 = 0 → alignés !'
+                ],
+                '5-2': [
+                    '<span class="emoji">🤔</span><strong>Méthode :</strong><br>1. Calcule <span style="text-decoration: overline;">AB</span> et <span style="text-decoration: overline;">CD</span><br>2. Fais le déterminant<br>3. Si = 0 → parallèles',
+                    '<span class="emoji">💡</span><strong>Solution :</strong><br><span style="text-decoration: overline;">AB</span> = (2 ; 1)<br><span style="text-decoration: overline;">CD</span> = (2 ; 1)<br>det = 2×1 - 1×2 = 0 → parallèles !'
+                ]
+            };
+            
+            const questionHints = hints[questionId] || ['<span class="emoji">🤔</span>Réessaie !'];
+            const index = Math.min(attempt - 1, questionHints.length - 1);
+            return questionHints[index];
+        }
+    </script>
+</body>
+</html>
